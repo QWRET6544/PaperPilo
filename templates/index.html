@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperPilot - AI Reading Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><div><strong>PaperPilot</strong><small>AI Agent For AI Reading</small></div></div>
+    <div class="topnote">证据链精读 · 二次检索 · 反思修订</div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">单人组课程项目</p>
+        <h1>面向英文科研论文的证据链精读多智能体系统</h1>
+        <p class="hero-copy">通过“规划 - 检索 - 精读 - 反思 - 修订”闭环，把阅读结论绑定到原文证据片段；低分卡片会自动扩展查询并进行第二轮检索。</p>
+      </div>
+      <div class="agent-badges">
+        <span>Planner</span><span>Retriever</span><span>Reader</span><span>Reflector</span><span>Coordinator</span>
+      </div>
+    </section>
+
+    <section class="input-card">
+      <div class="section-title"><div><p class="eyebrow">STEP 1</p><h2>输入阅读材料</h2></div><button class="text-btn" id="loadDemo">加载演示文献</button></div>
+      <form id="analyzeForm">
+        <textarea id="sourceText" name="text" placeholder="粘贴论文摘要、正文片段或中文/英文技术材料。支持上传 TXT、MD、PDF。"></textarea>
+        <div class="input-row">
+          <label class="upload"><input id="sourceFile" name="file" type="file" accept=".txt,.md,.pdf"><span>上传材料</span></label>
+          <div class="mode-switch"><span>本地证据链工作流（无需 API）</span></div>
+          <button class="primary" type="submit" id="analyzeButton">开始精读</button>
+        </div>
+      </form>
+      <p class="hint">上传 PDF 后，系统会保留本次提取出的文本用于后续追问；仅处理可提取文本的 PDF。</p>
+    </section>
+
+    <section id="emptyState" class="empty-card">
+      <div class="empty-icon">↗</div><div><h2>等待阅读材料</h2><p>输入材料后，系统将生成阅读计划、精读卡片、证据编号、初检结果和二次检索记录。</p></div>
+    </section>
+
+    <section id="resultArea" class="results hidden">
+      <section class="result-head card">
+        <div><p class="eyebrow">STEP 2</p><h2 id="docTitle">-</h2><p id="modeNote" class="hint"></p></div>
+        <div class="metrics"><div><b id="wordCount">0</b><span>词/字</span></div><div><b id="chunkCount">0</b><span>证据片段</span></div><div><b id="coverage">0%</b><span>最终覆盖率</span></div></div>
+      </section>
+
+      <section class="grid two-cols">
+        <article class="card"><div class="section-title"><div><p class="eyebrow">PLAN</p><h2>阅读计划</h2></div></div><ol id="planList" class="plan-list"></ol><div id="keywords" class="chips"></div></article>
+        <article class="card"><div class="section-title"><div><p class="eyebrow">REACT + REFINE TRACE</p><h2>智能体协同轨迹</h2></div></div><div id="traceList" class="trace-list"></div></article>
+      </section>
+
+      <section class="card"><div class="section-title"><div><p class="eyebrow">READING CARD</p><h2>结构化精读结果</h2></div><div class="legend"><span class="dot good"></span>证据充分 <span class="dot warn"></span>建议核对</div></div><div id="readingCards" class="reading-grid"></div></section>
+
+      <section class="grid two-cols">
+        <article class="card"><div class="section-title"><div><p class="eyebrow">REFLECTION</p><h2>证据自检与修订</h2></div></div><div id="reflectionBox"></div></article>
+        <article class="card"><div class="section-title"><div><p class="eyebrow">BASELINE</p><h2>基线对比</h2></div></div><div class="baseline"><b>直接单轮摘要</b><span>证据覆盖率 0%</span><p>只输出生成内容，无法定位结论对应的原文位置。</p><b>PaperPilot</b><span id="baselineCompare">证据覆盖率 -</span><p>输出证据编号、初检状态、检索轮次和最终支撑结论。</p></div></article>
+      </section>
+
+      <section class="card qa-card"><div class="section-title"><div><p class="eyebrow">STEP 3</p><h2>基于证据的追问</h2></div></div><div class="qa-row"><input id="questionInput" placeholder="例如：本文的核心方法解决了什么问题？"><button id="askButton" class="secondary">提问</button></div><div id="answerBox" class="answer-box hidden"></div></section>
+    </section>
+  </main>
+  <footer>PaperPilot · 课程项目演示版本 · 不将模型生成内容作为唯一事实依据</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
